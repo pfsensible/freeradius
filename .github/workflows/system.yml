@@ -17,7 +17,7 @@ jobs:
       present: ${{ steps.look.outputs.present }}
     steps:
       - name: Checkout collection under test
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -41,7 +41,7 @@ jobs:
       PFSENSE_VM_IMAGE_SHA256: ${{ vars.PFSENSE_VM_IMAGE_SHA256 }}
     steps:
       - name: Checkout collection under test
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
