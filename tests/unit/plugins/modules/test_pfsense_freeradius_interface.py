@@ -65,6 +65,16 @@ class TestPFSenseFreeRADIUSInterfaceModule(TestPFSenseModule):
         self.run_module(changed=True, address="::1", port=1812, ipversion="ipv6", type="status")
         self.assertEqual(self.entries()[2], dict(varinterfaceip="::1", varinterfaceport="1812", varinterfacetype="status", varinterfaceipversion="ipv6addr"))
 
+    def test_matches_equivalent_ipv6_listener_addresses(self):
+        self.run_module(changed=True, address="2001:0DB8::1", port=1812, ipversion="ipv6")
+        self.run_module(address="2001:db8::1", port=1812)
+        self.run_module(changed=True, address="2001:db8::1", port=1812, type="status")
+        self.assertEqual(len(self.entries()), 3)
+        self.assertEqual(self.entries()[2]["varinterfaceip"], "2001:0DB8::1")
+        self.assertEqual(self.entries()[2]["varinterfacetype"], "status")
+        self.run_module(changed=True, address="2001:db8::1", port=1812, state="absent")
+        self.assertEqual(len(self.entries()), 2)
+
     def test_delete(self):
         result = self.run_module(changed=True, address="127.0.0.1", port=1813, state="absent")
         self.assertEqual(result["commands"], ["delete freeradius_interface '127.0.0.1:1813'"])
