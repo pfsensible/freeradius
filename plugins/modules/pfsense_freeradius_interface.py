@@ -86,6 +86,7 @@ commands:
 """
 
 import re
+from ipaddress import IPv6Address
 
 from ansible.module_utils.basic import AnsibleModule
 from ansible_collections.pfsensible.core.plugins.module_utils.module_base import PFSenseModuleBase
@@ -115,6 +116,15 @@ freeradius_settings_resync();
 """
 
 
+def same_listen_address(saved, requested):
+    if saved == requested:
+        return True
+    try:
+        return IPv6Address(saved) == IPv6Address(requested)
+    except ValueError:
+        return False
+
+
 class PFSenseFreeRADIUSInterfaceModule(PFSenseModuleBase):
     """ module managing the interfaces of the FreeRADIUS package """
 
@@ -139,7 +149,8 @@ class PFSenseFreeRADIUSInterfaceModule(PFSenseModuleBase):
     def _find_entry(self):
         """ the entry with the address and port of the task """
         found = [elt for elt in self.elements
-                 if elt.findtext("varinterfaceip") == self.params["address"] and elt.findtext("varinterfaceport") == str(self.params["port"])]
+                 if elt.findtext("varinterfaceport") == str(self.params["port"])
+                 and same_listen_address(elt.findtext("varinterfaceip"), self.params["address"])]
         # The web GUI does not check that an address and port are unique
         if len(found) > 1:
             self.module.fail_json(msg="Found multiple entries for {0}.".format(self._get_obj_name()))
@@ -177,6 +188,8 @@ class PFSenseFreeRADIUSInterfaceModule(PFSenseModuleBase):
             self.target_elt = self._find_entry()
             if self.target_elt is None:
                 obj.update(DEFAULTS)
+            else:
+                obj["varinterfaceip"] = self.target_elt.findtext("varinterfaceip")
             if params.get("type") is not None:
                 obj["varinterfacetype"] = params["type"]
             if params.get("ipversion") is not None:
