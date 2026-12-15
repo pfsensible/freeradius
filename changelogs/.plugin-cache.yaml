@@ -1,0 +1,41 @@
+objects:
+  role: {}
+plugins:
+  become: {}
+  cache: {}
+  callback: {}
+  cliconf: {}
+  connection: {}
+  eda_event_filter: {}
+  eda_event_source: {}
+  filter: {}
+  httpapi: {}
+  inventory: {}
+  lookup: {}
+  module:
+    pfsense_freeradius_client:
+      description: Manage the NAS clients of FreeRADIUS
+      name: pfsense_freeradius_client
+      namespace: ''
+      version_added: 0.1.0
+    pfsense_freeradius_interface:
+      description: Manage the interfaces FreeRADIUS listens on
+      name: pfsense_freeradius_interface
+      namespace: ''
+      version_added: 0.1.0
+    pfsense_freeradius_sync:
+      description: Manage the XMLRPC sync settings of the FreeRADIUS package
+      name: pfsense_freeradius_sync
+      namespace: ''
+      version_added: 0.1.0
+    pfsense_freeradius_user:
+      description: Manage the users of FreeRADIUS
+      name: pfsense_freeradius_user
+      namespace: ''
+      version_added: 0.1.0
+  netconf: {}
+  shell: {}
+  strategy: {}
+  test: {}
+  vars: {}
+version: 0.1.0

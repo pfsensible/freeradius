@@ -1,0 +1,22 @@
+ancestor: null
+releases:
+  0.1.0:
+    changes:
+      bugfixes:
+      - Match equivalent IPv6 spellings when managing FreeRADIUS listeners.
+    fragments:
+    - ipv6_listener_identity.yml
+    modules:
+    - description: Manage the NAS clients of FreeRADIUS.
+      name: pfsense_freeradius_client
+      namespace: ''
+    - description: Manage the interfaces FreeRADIUS listens on.
+      name: pfsense_freeradius_interface
+      namespace: ''
+    - description: Manage the XMLRPC sync settings of the FreeRADIUS package.
+      name: pfsense_freeradius_sync
+      namespace: ''
+    - description: Manage the users of FreeRADIUS.
+      name: pfsense_freeradius_user
+      namespace: ''
+    release_date: '2026-12-15'
